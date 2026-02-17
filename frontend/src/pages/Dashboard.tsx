@@ -1,6 +1,7 @@
-import { getAnalytics, type Donation } from "../utils/blockchain";
+import { useState } from "react";
+import { getAnalytics, deleteDonation, type Donation } from "../utils/blockchain";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
-import { DollarSign, Users, Package, ShoppingBag, TrendingUp } from "lucide-react";
+import { DollarSign, Users, Package, ShoppingBag, TrendingUp, Trash2 } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 import {
   Table,
@@ -24,7 +25,15 @@ interface Analytics {
 }
 
 export function Dashboard() {
-  const analytics = getAnalytics() as unknown as Analytics;
+  const [analytics, setAnalytics] = useState(() => getAnalytics() as unknown as Analytics);
+
+  const handleDeleteDonation = (id: string, donorName: string) => {
+    if (confirm(`Delete donation from ${donorName}?`)) {
+      if (deleteDonation(id)) {
+        setAnalytics(getAnalytics() as unknown as Analytics);
+      }
+    }
+  };
 
   return (
     <div className="p-4 md:p-8 max-w-7xl mx-auto">
@@ -179,6 +188,7 @@ export function Dashboard() {
                   <TableHead>Amount</TableHead>
                   <TableHead>Date</TableHead>
                   <TableHead className="text-right">Hash</TableHead>
+                  <TableHead className="text-right">Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -202,6 +212,15 @@ export function Dashboard() {
                     </TableCell>
                     <TableCell className="text-right font-mono text-xs text-slate-500">
                       {donation.currentHash.substring(0, 8)}...
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <button
+                        onClick={() => handleDeleteDonation(donation.id, donation.donorName)}
+                        className="inline-flex items-center gap-1 px-2 py-1 text-xs rounded-md hover:bg-red-50 text-red-600 hover:text-red-700 transition-colors"
+                        title="Delete donation"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </TableCell>
                   </TableRow>
                 ))}

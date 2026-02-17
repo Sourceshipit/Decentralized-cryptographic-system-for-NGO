@@ -137,6 +137,25 @@ export function verifyDonation(hash: string): Donation | null {
 }
 
 // -------------------------
+// DELETE DONATION
+// -------------------------
+
+export function deleteDonation(id: string): boolean {
+
+  const donations = getDonations();
+  const initialLength = donations.length;
+
+  const filtered = donations.filter(d => d.id !== id);
+
+  if (filtered.length === initialLength) {
+    return false; // Not found
+  }
+
+  localStorage.setItem("ngo_donations", JSON.stringify(filtered));
+  return true;
+}
+
+// -------------------------
 // ANALYTICS
 // -------------------------
 

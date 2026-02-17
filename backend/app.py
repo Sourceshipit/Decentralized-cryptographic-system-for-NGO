@@ -35,6 +35,20 @@ def add_donation():
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
+@app.route("/api/donations/<donation_id>", methods=["DELETE"])
+def delete_donation(donation_id):
+    try:
+        global donations
+        initial_length = len(donations)
+        donations = [d for d in donations if d.get("id") != donation_id]
+        
+        if len(donations) == initial_length:
+            return jsonify({"error": "Donation not found"}), 404
+        
+        return jsonify({"message": "Donation deleted successfully", "id": donation_id}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
 @app.errorhandler(404)
 def not_found(error):
     return jsonify({"error": "Endpoint not found"}), 404
