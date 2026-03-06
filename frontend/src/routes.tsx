@@ -5,6 +5,9 @@ import { Dashboard } from "./pages/Dashboard";
 import { BlockchainRecords } from "./pages/BlockchainRecords";
 import { AddDonation } from "./pages/AddDonation";
 import { VerifyDonation } from "./pages/VerifyDonation";
+import { EmployeeTracking } from "./pages/EmployeeTracking";
+import { DonationTracking } from "./pages/DonationTracking";
+import { GovernmentPolicy } from "./pages/GovernmentPolicy";
 import { NotFound } from "./pages/NotFound";
 import { Layout } from "./components/Layout";
 
@@ -35,6 +38,18 @@ export const router = createBrowserRouter([
       {
         path: "/verify",
         element: <VerifyDonation />,
+      },
+      {
+        path: "/employees",
+        element: <EmployeeTracking />,
+      },
+      {
+        path: "/donations",
+        element: <DonationTracking />,
+      },
+      {
+        path: "/compliance",
+        element: <GovernmentPolicy />,
       },
     ],
   },

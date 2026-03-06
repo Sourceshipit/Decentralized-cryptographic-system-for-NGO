@@ -1,25 +1,19 @@
-import { Outlet, Link, useLocation, useNavigate } from "react-router";
-import { LayoutDashboard, Blocks, FileText, CheckCircle, Plus, Menu, X, LogOut } from "lucide-react";
+import { Outlet, Link, useLocation } from "react-router";
+import { LayoutDashboard, Blocks, FileText, CheckCircle, Plus, Menu, X, Users, Gift, FileCheck } from "lucide-react";
 import { useState } from "react";
-import { logout, getUser } from "../utils/auth";
-import { Button } from "./ui/button";
 
 export function Layout() {
   const location = useLocation();
-  const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const user = getUser();
-
-  const handleLogout = () => {
-    logout();
-    navigate("/");
-  };
 
   const navItems = [
     { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { path: '/blockchain', label: 'Blockchain Records', icon: Blocks },
     { path: '/add-donation', label: 'Add Donation', icon: Plus },
     { path: '/verify', label: 'Verify Donation', icon: CheckCircle },
+    { path: '/donations', label: 'Donation Tracking', icon: Gift },
+    { path: '/employees', label: 'Employee Tracking', icon: Users },
+    { path: '/compliance', label: 'Government Policy', icon: FileCheck },
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -64,16 +58,6 @@ export function Layout() {
                 </Link>
               );
             })}
-            <button
-              onClick={() => {
-                handleLogout();
-                setMobileMenuOpen(false);
-              }}
-              className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 transition-all mt-4"
-            >
-              <LogOut className="w-5 h-5" />
-              Logout
-            </button>
           </nav>
         </div>
       )}
@@ -113,24 +97,19 @@ export function Layout() {
             })}
           </nav>
 
-          <div className="p-4 border-t border-[#BE9A98]/30 space-y-3">
-            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#7B9579]/10">
-              <div className="w-8 h-8 bg-[#7B9579] rounded-full flex items-center justify-center text-white font-medium text-sm">
-                {user?.name.charAt(0).toUpperCase()}
+          <div className="p-4 border-t border-[#BE9A98]/30">
+            <Link
+              to="/"
+              className="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 hover:bg-[#E6BB96]/20 transition-all"
+            >
+              <div className="w-8 h-8 bg-[#E6BB96] rounded-full flex items-center justify-center text-[#AA7A79] font-medium">
+                A
               </div>
               <div>
-                <div className="font-medium text-sm text-slate-900">{user?.name}</div>
-                <div className="text-xs text-slate-500">{user?.email}</div>
+                <div className="font-medium text-sm">Admin User</div>
+                <div className="text-xs text-slate-500">admin@ngo.org</div>
               </div>
-            </div>
-            <Button
-              onClick={handleLogout}
-              variant="outline"
-              className="w-full flex items-center justify-center gap-2 text-red-600 border-red-200 hover:bg-red-50"
-            >
-              <LogOut className="w-4 h-4" />
-              Logout
-            </Button>
+            </Link>
           </div>
         </aside>
 
